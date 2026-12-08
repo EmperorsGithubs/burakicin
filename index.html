@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0c11" />
+  <title>İyi ki doğdun Burak — 26</title>
+  <meta name="description" content="Işıkları kapattık, önce mumları üfle Burak." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="İyi ki doğdun Burak — 26" />
+  <meta property="og:description" content="Işıkları kapattık, önce mumları üfle Burak." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="İyi ki doğdun Burak — 26" />
+  <meta name="twitter:description" content="Işıkları kapattık, önce mumları üfle Burak." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="scene-dark">
+  <div class="bg-watermark" aria-hidden="true">
+    <span>dogum günün kutlu olsun oç</span>
+    <span>dogum günün kutlu olsun oç</span>
+    <span>dogum günün kutlu olsun oç</span>
+    <span>dogum günün kutlu olsun oç</span>
+    <span>dogum günün kutlu olsun oç</span>
+  </div>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="balloon-layer" class="balloon-layer" aria-hidden="true"></div>
+
+  <div class="page">
+    <div id="bunting-bar" class="bunting-bar" aria-hidden="true">
+      <svg class="bunting-svg" viewBox="0 0 240 16" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <line x1="0" y1="1" x2="240" y2="1" stroke="#18181b" stroke-width="1" />
+        <polygon points="8,1 22,1 15,13" fill="#ef4444" />
+        <polygon points="28,1 42,1 35,13" fill="#f59e0b" />
+        <polygon points="48,1 62,1 55,13" fill="#3b82f6" />
+        <polygon points="68,1 82,1 75,13" fill="#10b981" />
+        <polygon points="88,1 102,1 95,13" fill="#ec4899" />
+        <polygon points="108,1 122,1 115,13" fill="#ef4444" />
+        <polygon points="128,1 142,1 135,13" fill="#f59e0b" />
+        <polygon points="148,1 162,1 155,13" fill="#3b82f6" />
+        <polygon points="168,1 182,1 175,13" fill="#10b981" />
+        <polygon points="188,1 202,1 195,13" fill="#ec4899" />
+        <polygon points="208,1 222,1 215,13" fill="#ef4444" />
+        <polygon points="228,1 240,1 234,13" fill="#f59e0b" />
+      </svg>
+    </div>
+
+    <header class="header">
+      <div class="header__id">
+        <span class="badge">08.12</span>
+        <span class="header__name">BURAK</span>
+        <span class="age-pill">26 YAŞ</span>
+      </div>
+
+      <div class="header__controls">
+        <button id="music-toggle" class="ctrl-btn" type="button" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="music-label">Melodiyi Çal</span>
+        </button>
+        <button id="fireworks-btn" class="ctrl-btn" type="button">
+          Havai Fişek
+        </button>
+        <button id="hero-confetti-btn" class="ctrl-btn ctrl-btn--accent" type="button">
+          Konfeti Patlat
+        </button>
+      </div>
+    </header>
+
+    <div id="spotify-bar" class="spotify-bar" aria-hidden="true">
+      <div id="spotify-embed"></div>
+    </div>
+
+    <section class="intro">
+      <h1 id="main-heading">Işıkları kapattık, Burak.</h1>
+      <p id="main-sub">Önce bir dilek tut ve mumları üfle.</p>
+    </section>
+
+    <main class="stage-grid" id="stage-grid">
+      <!-- Cake Module -->
+      <section class="panel panel--cake" aria-labelledby="cake-heading">
+        <div class="panel__bar">
+          <span id="cake-heading" class="panel__title">PASTA &amp; MUMLAR</span>
+          <span class="panel__status" id="candle-status">5 mum yanıyor</span>
+        </div>
+
+        <div class="panel__stage panel__stage--cake">
+          <div class="candle-aura" id="candle-aura" aria-hidden="true"></div>
+
+          <svg
+            class="pixel-cake"
+            viewBox="0 0 54 42"
+            shape-rendering="crispEdges"
+            role="img"
+            aria-label="Beş mumlu piksel doğum günü pastası"
+          >
+            <!-- Plate -->
+            <rect x="4" y="36" width="47" height="2" fill="#d4d4d8" />
+            <rect x="7" y="38" width="41" height="1" fill="#a1a1aa" />
+
+            <!-- Bottom tier -->
+            <rect x="7" y="25" width="41" height="11" fill="#eab676" />
+            <rect x="45" y="25" width="3" height="11" fill="#d39a54" />
+            <rect x="7" y="30" width="41" height="2" fill="#be3144" />
+            <rect x="7" y="25" width="41" height="2" fill="#fffaf2" />
+            <rect x="9" y="27" width="3" height="1" fill="#fffaf2" />
+            <rect x="15" y="27" width="2" height="2" fill="#fffaf2" />
+            <rect x="22" y="27" width="3" height="1" fill="#fffaf2" />
+            <rect x="29" y="27" width="2" height="2" fill="#fffaf2" />
+            <rect x="36" y="27" width="3" height="1" fill="#fffaf2" />
+            <rect x="43" y="27" width="2" height="2" fill="#fffaf2" />
+
+            <!-- Top tier -->
+            <rect x="12" y="15" width="31" height="10" fill="#f3c68f" />
+            <rect x="40" y="15" width="3" height="10" fill="#ddb076" />
+            <rect x="12" y="20" width="31" height="1" fill="#d94e67" />
+            <rect x="12" y="15" width="31" height="2" fill="#fffaf2" />
+            <rect x="13" y="17" width="2" height="2" fill="#fffaf2" />
+            <rect x="19" y="17" width="3" height="1" fill="#fffaf2" />
+            <rect x="26" y="17" width="2" height="2" fill="#fffaf2" />
+            <rect x="33" y="17" width="3" height="1" fill="#fffaf2" />
+            <rect x="39" y="17" width="2" height="2" fill="#fffaf2" />
+            <rect x="17" y="14" width="2" height="1" fill="#e11d48" />
+            <rect x="23" y="14" width="2" height="1" fill="#2563eb" />
+            <rect x="30" y="14" width="2" height="1" fill="#e11d48" />
+            <rect x="36" y="14" width="2" height="1" fill="#2563eb" />
+
+            <!-- Cutout mask / interior shown when cake is sliced -->
+            <g class="cake-cutout">
+              <rect x="30" y="15" width="7" height="10" fill="#ffffff" />
+              <rect x="30" y="16" width="2" height="9" fill="#c98e4b" />
+              <rect x="30" y="20" width="2" height="1" fill="#9f1239" />
+              <rect x="30" y="25" width="9" height="11" fill="#ffffff" />
+              <rect x="30" y="26" width="2" height="10" fill="#c2833d" />
+              <rect x="30" y="30" width="2" height="2" fill="#881337" />
+              <!-- Pixel slice resting on front-right of plate -->
+              <rect x="40" y="34" width="9" height="5" fill="#fffaf2" />
+              <rect x="40" y="35" width="8" height="4" fill="#eab676" />
+              <rect x="40" y="37" width="8" height="1" fill="#be3144" />
+              <rect x="40" y="34" width="7" height="1" fill="#fffaf2" />
+            </g>
+
+            <!-- 5 Interactive Candles seated at y=15 -->
+            <g class="candle" tabindex="0" role="button" data-lit="true" aria-label="1. mumu üfle">
+              <rect x="12" y="-3" width="6" height="21" fill="transparent" />
+              <rect x="14" y="8" width="3" height="7" fill="#ef4444" />
+              <rect x="14" y="10" width="3" height="1" fill="#fee2e2" />
+              <rect x="14" y="13" width="3" height="1" fill="#fee2e2" />
+              <rect x="15" y="6" width="1" height="2" fill="#27272a" />
+              <g class="flame">
+                <rect x="14" y="3" width="3" height="3" fill="#f97316" />
+                <rect x="15" y="1" width="1" height="2" fill="#f97316" />
+                <rect x="15" y="3" width="1" height="3" fill="#fde047" />
+              </g>
+              <g class="smoke">
+                <rect x="15" y="4" width="1" height="1" fill="#9ca3af" />
+                <rect x="14" y="2" width="1" height="1" fill="#d1d5db" />
+                <rect x="16" y="0" width="1" height="1" fill="#e5e7eb" />
+              </g>
+            </g>
+
+            <g class="candle" tabindex="0" role="button" data-lit="true" aria-label="2. mumu üfle">
+              <rect x="18" y="-3" width="6" height="21" fill="transparent" />
+              <rect x="20" y="8" width="3" height="7" fill="#3b82f6" />
+              <rect x="20" y="10" width="3" height="1" fill="#dbeafe" />
+              <rect x="20" y="13" width="3" height="1" fill="#dbeafe" />
+              <rect x="21" y="6" width="1" height="2" fill="#27272a" />
+              <g class="flame">
+                <rect x="20" y="3" width="3" height="3" fill="#f97316" />
+                <rect x="21" y="1" width="1" height="2" fill="#f97316" />
+                <rect x="21" y="3" width="1" height="3" fill="#fde047" />
+              </g>
+              <g class="smoke">
+                <rect x="21" y="4" width="1" height="1" fill="#9ca3af" />
+                <rect x="22" y="2" width="1" height="1" fill="#d1d5db" />
+                <rect x="20" y="0" width="1" height="1" fill="#e5e7eb" />
+              </g>
+            </g>
+
+            <g class="candle" tabindex="0" role="button" data-lit="true" aria-label="3. mumu üfle">
+              <rect x="24" y="-3" width="6" height="21" fill="transparent" />
+              <rect x="26" y="7" width="3" height="8" fill="#f59e0b" />
+              <rect x="26" y="9" width="3" height="1" fill="#fef3c7" />
+              <rect x="26" y="12" width="3" height="1" fill="#fef3c7" />
+              <rect x="27" y="5" width="1" height="2" fill="#27272a" />
+              <g class="flame">
+                <rect x="26" y="2" width="3" height="3" fill="#f97316" />
+                <rect x="27" y="0" width="1" height="2" fill="#f97316" />
+                <rect x="27" y="2" width="1" height="3" fill="#fde047" />
+              </g>
+              <g class="smoke">
+                <rect x="27" y="3" width="1" height="1" fill="#9ca3af" />
+                <rect x="26" y="1" width="1" height="1" fill="#d1d5db" />
+                <rect x="28" y="-1" width="1" height="1" fill="#e5e7eb" />
+              </g>
+            </g>
+
+            <g class="candle candle-on-slice" tabindex="0" role="button" data-lit="true" aria-label="4. mumu üfle">
+              <rect x="30" y="-3" width="6" height="21" fill="transparent" />
+              <rect x="32" y="8" width="3" height="7" fill="#10b981" />
+              <rect x="32" y="10" width="3" height="1" fill="#d1fae5" />
+              <rect x="32" y="13" width="3" height="1" fill="#d1fae5" />
+              <rect x="33" y="6" width="1" height="2" fill="#27272a" />
+              <g class="flame">
+                <rect x="32" y="3" width="3" height="3" fill="#f97316" />
+                <rect x="33" y="1" width="1" height="2" fill="#f97316" />
+                <rect x="33" y="3" width="1" height="3" fill="#fde047" />
+              </g>
+              <g class="smoke">
+                <rect x="33" y="4" width="1" height="1" fill="#9ca3af" />
+                <rect x="34" y="2" width="1" height="1" fill="#d1d5db" />
+                <rect x="32" y="0" width="1" height="1" fill="#e5e7eb" />
+              </g>
+            </g>
+
+            <g class="candle" tabindex="0" role="button" data-lit="true" aria-label="5. mumu üfle">
+              <rect x="36" y="-3" width="6" height="21" fill="transparent" />
+              <rect x="38" y="8" width="3" height="7" fill="#ec4899" />
+              <rect x="38" y="10" width="3" height="1" fill="#fce7f3" />
+              <rect x="38" y="13" width="3" height="1" fill="#fce7f3" />
+              <rect x="39" y="6" width="1" height="2" fill="#27272a" />
+              <g class="flame">
+                <rect x="38" y="3" width="3" height="3" fill="#f97316" />
+                <rect x="39" y="1" width="1" height="2" fill="#f97316" />
+                <rect x="39" y="3" width="1" height="3" fill="#fde047" />
+              </g>
+              <g class="smoke">
+                <rect x="39" y="4" width="1" height="1" fill="#9ca3af" />
+                <rect x="38" y="2" width="1" height="1" fill="#d1d5db" />
+                <rect x="40" y="0" width="1" height="1" fill="#e5e7eb" />
+              </g>
+            </g>
+          </svg>
+
+          <div id="wish-banner" class="wish-toast" aria-live="polite" hidden>
+            Dileğin gerçek olsun Burak!
+          </div>
+        </div>
+
+        <div class="panel__footer">
+          <button id="blow-all-btn" class="ctrl-btn ctrl-btn--dark" type="button">
+            Tüm Mumları Üfle
+          </button>
+          <button id="cut-cake-btn" class="ctrl-btn ctrl-btn--accent" type="button" hidden>
+            Pastadan Dilim Kes
+          </button>
+          <button id="relight-btn" class="ctrl-btn" type="button">
+            Mumları Yak &amp; Işıkları Kapat
+          </button>
+        </div>
+      </section>
+
+      <!-- Gift Module (revealed when lights turn on) -->
+      <section class="panel panel--gift" id="gift-panel" aria-labelledby="gift-heading" hidden>
+        <div class="panel__bar">
+          <span id="gift-heading" class="panel__title">SÜRPRİZ KUTU</span>
+          <span class="panel__status" id="gift-counter">Açıldı</span>
+        </div>
+
+        <div class="panel__stage panel__stage--gift">
+          <button
+            id="gift-box"
+            class="gift-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="gift-message"
+          >
+            <svg
+              class="pixel-gift"
+              viewBox="0 0 40 36"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <rect x="7" y="32" width="26" height="2" fill="#d4d4d8" />
+              <rect x="9" y="17" width="22" height="15" fill="#2563eb" />
+              <rect x="28" y="17" width="3" height="15" fill="#1d4ed8" />
+              <rect x="9" y="17" width="22" height="1" fill="#1e40af" />
+              <rect x="18" y="17" width="4" height="15" fill="#f59e0b" />
+              <rect x="19" y="17" width="1" height="15" fill="#fde047" />
+
+              <g class="gift-lid-group">
+                <rect x="12" y="8" width="5" height="4" fill="#f59e0b" />
+                <rect x="13" y="9" width="2" height="2" fill="#fde047" />
+                <rect x="23" y="8" width="5" height="4" fill="#f59e0b" />
+                <rect x="25" y="9" width="2" height="2" fill="#fde047" />
+                <rect x="17" y="10" width="6" height="2" fill="#d97706" />
+                <rect x="7" y="12" width="26" height="5" fill="#3b82f6" />
+                <rect x="7" y="16" width="26" height="1" fill="#1d4ed8" />
+                <rect x="18" y="12" width="4" height="5" fill="#f59e0b" />
+                <rect x="19" y="12" width="1" height="5" fill="#fde047" />
+              </g>
+            </svg>
+          </button>
+
+          <div id="gift-message" class="gift-note" aria-live="polite">
+            <p class="gift-note__title" id="gift-title">Sürpriz!</p>
+            <p class="gift-note__body" id="gift-text"></p>
+            <div class="gift-dots" id="gift-dots" role="tablist" aria-label="Not seçici"></div>
+          </div>
+        </div>
+
+        <div class="panel__footer">
+          <button id="next-gift-btn" class="ctrl-btn ctrl-btn--dark" type="button">
+            Sonraki Not &rarr;
+          </button>
+          <span class="gift-hint">Kutuya dokunarak da geçebilirsin</span>
+        </div>
+      </section>
+    </main>
+
+    <div id="age-strip" class="age-strip" hidden>
+      <span>26 yıl</span>
+      <span class="age-strip__sep" aria-hidden="true">·</span>
+      <span>9.496 gün</span>
+      <span class="age-strip__sep" aria-hidden="true">·</span>
+      <span>227.904 saat</span>
+      <span class="age-strip__sep" aria-hidden="true">·</span>
+      <span id="live-seconds">820.454.400 sn</span>
+    </div>
+
+    <section id="archive-card" class="newspaper" aria-labelledby="archive-heading" hidden>
+      <header class="newspaper__masthead">
+        <div class="newspaper__edition">
+          <span>YIL: 2000</span>
+          <span>8 ARALIK 2000, CUMA</span>
+          <span>TÜRKİYE ÖZEL BASKISI</span>
+        </div>
+        <h2 id="archive-heading" class="newspaper__title">BURAK POSTASI</h2>
+        <p class="newspaper__subtitle">Doğduğun yıl Türkiye'de yaşanan 10 olay</p>
+        <div class="newspaper__ticker" aria-label="8 Aralık 2000 piyasa özeti">
+          <span><strong>8 ARALIK 2000 PİYASA:</strong></span>
+          <span>1 USD ≈ 680.800 Eski TL (0,68 TL)</span>
+          <span aria-hidden="true">·</span>
+          <span>EUR/USD ≈ 0,87</span>
+          <span aria-hidden="true">·</span>
+          <span>2000 Ort. Mark ≈ 293.621 Eski TL</span>
+          <span aria-hidden="true">·</span>
+          <span>(6 sıfır 2005'te atıldı)</span>
+        </div>
+      </header>
+
+      <div class="newspaper__lead">
+        <article class="news-story news-story--headline">
+          <span class="news-story__date">17 MAYIS &amp; 25 AĞUSTOS 2000 · SPOR MANŞETİ</span>
+          <h3>Galatasaray UEFA Kupası ve Süper Kupa'yı Türkiye'ye Getirdi</h3>
+          <p>
+            17 Mayıs'ta Kopenhag'da Arsenal'i penaltılarla yenerek UEFA Kupası'nı kazanan
+            Galatasaray, 25 Ağustos'ta da Monako'da Real Madrid'i Mario Jardel'in altın
+            golüyle 2-1 mağlup edip UEFA Süper Kupa'yı müzesine götürdü.
+          </p>
+        </article>
+        <aside class="news-box">
+          <span class="news-story__date">O GÜN DÜNYADA</span>
+          <h4>8 Aralık 2000 Notları</h4>
+          <ul>
+            <li><strong>Listede #1:</strong> Destiny's Child — Independent Women Part I</li>
+            <li><strong>Yeni Çıkanlar:</strong> PlayStation 2 (Avrupa, Kasım) ve Nokia 3310</li>
+            <li><strong>Gündem:</strong> ABD'de Bush – Al Gore Florida oy sayımı davaları</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="newspaper__columns">
+        <article class="news-story">
+          <span class="news-story__date">01 · 17 OCAK 2000</span>
+          <h4>Beykoz Operasyonu</h4>
+          <p>İstanbul Beykoz'daki villaya düzenlenen baskında Hizbullah lideri Hüseyin Velioğlu öldürüldü.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">02 · ŞUBAT 2000</span>
+          <h4>40 Yıl Sonra Atina Ziyareti</h4>
+          <p>Dışişleri Bakanı İsmail Cem, 40 yıl aradan sonra Yunanistan'ı resmen ziyaret eden ilk Türk Dışişleri Bakanı oldu.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">03 · MART 2000</span>
+          <h4>Petrol Ofisi Özelleştirildi</h4>
+          <p>POAŞ'ın %51 hissesi düzenlenen ihale sonucunda İş Bankası – Doğan Holding ortak girişimine satıldı.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">04 · 6 MAYIS 2000</span>
+          <h4>Teoman "Onyedi" Çıktı</h4>
+          <p>İçinde "Paramparça" ve "17" şarkılarının yer aldığı Teoman'ın Onyedi albümü müzik marketlerde yerini aldı.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">05 · 16 MAYIS 2000</span>
+          <h4>10. Cumhurbaşkanı Sezer</h4>
+          <p>5 Mayıs'ta TBMM'de seçilen Anayasa Mahkemesi Başkanı Ahmet Necdet Sezer, 16 Mayıs'ta görevi Süleyman Demirel'den devraldı.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">06 · 17 MAYIS 2000</span>
+          <h4>İlk Avrupa Kupası</h4>
+          <p>Galatasaray, Arsenal zaferiyle Avrupa kupası kazanan ilk Türk futbol takımı olarak tarihe geçti.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">07 · 24 HAZİRAN 2000</span>
+          <h4>Euro 2000'de Çeyrek Final</h4>
+          <p>A Millî Futbol Takımı, tarihinde ilk kez Avrupa Şampiyonası'nda son 8 takım arasına kaldı.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">08 · 3 TEMMUZ 2000</span>
+          <h4>Kemal Sunal Vefat Etti</h4>
+          <p>Türk sinemasının efsane ismi Kemal Sunal, Balalaika filminin çekimleri için bineceği uçakta geçirdiği kalp kriziyle hayatını kaybetti.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">09 · EYLÜL 2000</span>
+          <h4>Sidney'de 3 Altın Madalya</h4>
+          <p>Halil Mutlu (halter), Hüseyin Özkan (judo) ve Hamza Yerlikaya (güreş) 2000 Sidney Olimpiyatları'nda şampiyon oldu.</p>
+        </article>
+
+        <article class="news-story">
+          <span class="news-story__date">10 · 8 ARALIK 2000</span>
+          <h4>Doğduğun Günün Meclis Gündemi</h4>
+          <p>Kasım likidite krizinin etkileri sürerken, kamuoyunda "Rahşan Affı" olarak bilinen şartla salıverilme tasarısı tam bugün TBMM'ye sunuldu.</p>
+        </article>
+      </div>
+
+      <div class="newspaper__extras">
+        <!-- 2. Mini Crossword -->
+        <section class="news-extra news-extra--puzzle" aria-labelledby="puzzle-heading">
+          <div class="news-extra__head">
+            <span class="news-story__date">GÜNÜN BULMACASI</span>
+            <span class="puzzle-status" id="puzzle-status">Kutucuklara harf yaz</span>
+          </div>
+          <h4 id="puzzle-heading">Mini Kare Bulmaca</h4>
+
+          <div class="crossword-wrap">
+            <div class="crossword-grid" id="crossword-grid" role="grid" aria-label="Mini kare bulmaca"></div>
+            <div class="crossword-clues">
+              <div>
+                <strong>Yatay</strong>
+                <ol>
+                  <li><span>1.</span> Bugün 26 yaşına giren kişi</li>
+                  <li><span>3.</span> Üstünde 5 mum yanan tatlı</li>
+                  <li><span>4.</span> Sürpriz notların çıktığı paket</li>
+                </ol>
+              </div>
+              <div>
+                <strong>Dikey</strong>
+                <ol>
+                  <li><span>1.</span> Işıklar açılınca ekranda patlatılan</li>
+                  <li><span>2.</span> Doğduğun ay</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 & 4. Horoscope + On This Day -->
+        <div class="news-extra-stack">
+          <aside class="news-extra" aria-labelledby="horoscope-heading">
+            <span class="news-story__date">GÜNÜN BURCU · 23 KASIM – 21 ARALIK</span>
+            <h4 id="horoscope-heading">YAY (Burak)</h4>
+            <p>
+              26 yaşına adım attığın bugün yıldızlar özellikle keyfine odaklanmanı söylüyor.
+              Akşam pasta kesilirken gözün en büyük dilimde olabilir; haklısın, bugün kimse
+              itiraz edemez. Önündeki yıl yeni planlara cesaretle girişeceğin bir dönem olacak.
+            </p>
+          </aside>
+
+          <aside class="news-extra" aria-labelledby="history-heading">
+            <span class="news-story__date">TARİHTE BUGÜN · 8 ARALIK</span>
+            <h4 id="history-heading">Başka Yıllarda 8 Aralık</h4>
+            <ul class="history-list">
+              <li><strong>1868:</strong> Dünyanın ilk ışıklı trafik lambaları Londra'da kullanılmaya başlandı.</li>
+              <li><strong>1953:</strong> Türkiye A Millî Futbol Takımı İspanya'yı eleyip ilk kez FIFA Dünya Kupası'na (1954) katılma hakkı kazandı.</li>
+              <li><strong>1980:</strong> The Beatles üyesi John Lennon, New York'ta kaldığı otelin önünde vurularak hayatını kaybetti.</li>
+              <li><strong>1991:</strong> Rusya, Ukrayna ve Belarus arasında Sovyetler Birliği'ni sona erdiren Belovej Anlaşması imzalandı.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
