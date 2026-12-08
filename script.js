@@ -223,7 +223,7 @@
     }
   });
 
-  // --- Spotify Track Integration ("İyi ki Doğdun Burak") ---
+  // --- Spotify Track + Reliable Web Audio Melody Fallback ---
   const SPOTIFY_TRACK_ID = "0FwJONS8gLKJmgjJJg2vhg";
   const SPOTIFY_URI = `spotify:track:${SPOTIFY_TRACK_ID}`;
   const musicToggle = document.getElementById("music-toggle");
@@ -233,8 +233,11 @@
 
   let audioCtx = null;
   let embedController = null;
+  let spotifyInitialized = false;
   let isSpotifyPlaying = false;
-  let pendingPlay = false;
+  let isSynthPlaying = false;
+  let melodyTimer = null;
+  let spotifyCheckTimer = null;
 
   function ensureAudio() {
     if (!audioCtx) {
@@ -246,80 +249,151 @@
   }
 
   function syncMusicButton(playing) {
-    isSpotifyPlaying = playing;
     musicToggle.setAttribute("aria-pressed", playing ? "true" : "false");
     musicLabel.textContent = playing ? "Durdur" : "Melodiyi Çal";
+  }
+
+  const NOTES = {
+    C4: 261.63,
+    D4: 293.66,
+    E4: 329.63,
+    F4: 349.23,
+    G4: 392.0,
+    A4: 440.0,
+    Bb4: 466.16,
+    C5: 523.25,
+    E5: 659.25,
+    G5: 783.99,
+  };
+
+  const MELODY = [
+    [NOTES.C4, 0.28], [NOTES.C4, 0.22], [NOTES.D4, 0.45], [NOTES.C4, 0.45], [NOTES.F4, 0.45], [NOTES.E4, 0.85],
+    [NOTES.C4, 0.28], [NOTES.C4, 0.22], [NOTES.D4, 0.45], [NOTES.C4, 0.45], [NOTES.G4, 0.45], [NOTES.F4, 0.85],
+    [NOTES.C4, 0.28], [NOTES.C4, 0.22], [NOTES.C5, 0.45], [NOTES.A4, 0.45], [NOTES.F4, 0.45], [NOTES.E4, 0.45], [NOTES.D4, 0.75],
+    [NOTES.Bb4, 0.28], [NOTES.Bb4, 0.22], [NOTES.A4, 0.45], [NOTES.F4, 0.45], [NOTES.G4, 0.45], [NOTES.F4, 0.95],
+  ];
+
+  function stopSynthMelody() {
+    isSynthPlaying = false;
+    clearTimeout(melodyTimer);
+  }
+
+  function playSynthStep(index = 0) {
+    if (!isSynthPlaying) return;
+    if (index >= MELODY.length) {
+      index = 0;
+    }
+    const [freq, dur] = MELODY[index];
+    playNote(freq, dur);
+    melodyTimer = setTimeout(() => playSynthStep(index + 1), dur * 1000 + 60);
+  }
+
+  function startSynthMelody() {
+    if (isSynthPlaying || isSpotifyPlaying) return;
+    ensureAudio();
+    isSynthPlaying = true;
+    syncMusicButton(true);
+    playSynthStep(0);
   }
 
   function mountFallbackIframe() {
     if (spotifyEmbedHost.querySelector("iframe")) return;
     const iframe = document.createElement("iframe");
     iframe.src = `https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?utm_source=generator&theme=0`;
-    iframe.height = "80";
+    iframe.height = "152";
     iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    iframe.loading = "lazy";
     iframe.title = "Spotify - İyi ki Doğdun Burak";
     spotifyEmbedHost.appendChild(iframe);
   }
 
-  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  function initSpotifyEmbed(shouldAutoPlay) {
+    if (spotifyInitialized) return;
+    spotifyInitialized = true;
+
+    if (window.SpotifyIframeApi) {
+      createSpotifyController(window.SpotifyIframeApi, shouldAutoPlay);
+      return;
+    }
+
+    window.onSpotifyIframeApiReady = (IFrameAPI) => {
+      window.SpotifyIframeApi = IFrameAPI;
+      createSpotifyController(IFrameAPI, shouldAutoPlay);
+    };
+
+    const spotifyApiScript = document.createElement("script");
+    spotifyApiScript.src = "https://open.spotify.com/embed/iframe-api/v1";
+    spotifyApiScript.async = true;
+    spotifyApiScript.onerror = () => {
+      mountFallbackIframe();
+      if (shouldAutoPlay) startSynthMelody();
+    };
+    document.head.appendChild(spotifyApiScript);
+  }
+
+  function createSpotifyController(IFrameAPI, shouldAutoPlay) {
     IFrameAPI.createController(
       spotifyEmbedHost,
       {
         uri: SPOTIFY_URI,
         width: "100%",
-        height: 80,
+        height: 152,
       },
       (controller) => {
         embedController = controller;
         controller.addListener("playback_update", (event) => {
           const paused = event?.data?.isPaused;
           if (typeof paused === "boolean") {
-            syncMusicButton(!paused);
+            isSpotifyPlaying = !paused;
+            if (isSpotifyPlaying) {
+              clearTimeout(spotifyCheckTimer);
+              stopSynthMelody();
+              syncMusicButton(true);
+            } else if (!isSynthPlaying) {
+              syncMusicButton(false);
+            }
           }
         });
-        if (pendingPlay) {
-          pendingPlay = false;
+        if (shouldAutoPlay) {
           controller.play();
         }
       }
     );
-  };
-
-  const spotifyApiScript = document.createElement("script");
-  spotifyApiScript.src = "https://open.spotify.com/embed/iframe-api/v1";
-  spotifyApiScript.async = true;
-  spotifyApiScript.onerror = () => {
-    mountFallbackIframe();
-  };
-  document.head.appendChild(spotifyApiScript);
+  }
 
   musicToggle.addEventListener("click", () => {
-    spotifyBar.classList.add("is-visible");
-    spotifyBar.setAttribute("aria-hidden", "false");
+    const currentlyActive = isSpotifyPlaying || isSynthPlaying;
+
+    if (currentlyActive) {
+      clearTimeout(spotifyCheckTimer);
+      stopSynthMelody();
+      if (embedController && isSpotifyPlaying) {
+        embedController.pause();
+      }
+      isSpotifyPlaying = false;
+      syncMusicButton(false);
+      return;
+    }
+
+    ensureAudio();
+    spotifyBar.hidden = false;
+    initSpotifyEmbed(true);
+    syncMusicButton(true);
 
     if (embedController) {
-      embedController.togglePlay();
-      syncMusicButton(!isSpotifyPlaying);
-    } else {
-      pendingPlay = true;
-      if (!spotifyEmbedHost.children.length) {
-        // Fallback if IFrame API takes too long
-        setTimeout(() => {
-          if (!embedController && !spotifyEmbedHost.querySelector("iframe")) {
-            mountFallbackIframe();
-          }
-        }, 1800);
-      }
-      syncMusicButton(true);
+      embedController.play();
     }
-  });
 
-  const NOTES = {
-    C5: 523.25,
-    E5: 659.25,
-    G5: 783.99,
-  };
+    // If browser blocks cross-origin Spotify autoplay, start built-in melody automatically
+    clearTimeout(spotifyCheckTimer);
+    spotifyCheckTimer = setTimeout(() => {
+      if (!embedController && !spotifyEmbedHost.querySelector("iframe")) {
+        mountFallbackIframe();
+      }
+      if (!isSpotifyPlaying) {
+        startSynthMelody();
+      }
+    }, 650);
+  });
 
   function playNote(freq, duration) {
     ensureAudio();
